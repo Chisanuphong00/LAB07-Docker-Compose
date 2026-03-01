@@ -7,7 +7,7 @@ function readSecret($secretName) {
 $host = 'db-server';
 $user = 'app_user';
 $pass = readSecret('db_user_pass');
-$db   = 'my_app_db';
+$db   = getenv('DB_NAME') ?: 'my_app_db'; // ใช้ environment variable หรือค่า default
 
 $conn = new mysqli($host, $user, $pass, $db);
 
